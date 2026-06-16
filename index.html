@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Le Blanc Eventos — Centro de Eventos em Tubarão/SC</title>
+  <meta name="description" content="Le Blanc Eventos — Um espaço com capela, natureza exuberante e um toque de sofisticação. Centro de Eventos Social e Corporativo em Tubarão/SC.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Le Blanc Eventos — Centro de Eventos em Tubarão/SC">
+  <meta property="og:description" content="Um espaço com capela, natureza exuberante e um toque de sofisticação. Eventos sociais e corporativos em Tubarão/SC.">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- GSAP + ScrollTrigger + Lenis -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <!-- Scroll Progress -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+
+  <!-- ═══════════════════════════════════════════
+       NAVBAR
+       ═══════════════════════════════════════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <div class="navbar-inner">
+        <a href="#" class="navbar-logo" data-cursor-hover>
+          <div class="navbar-logo-mark">LB</div>
+          <span>Le Blanc</span>
+        </a>
+
+        <div class="navbar-nav">
+          <a href="#about" class="navbar-link" data-cursor-hover>O Espaço</a>
+          <a href="#services" class="navbar-link" data-cursor-hover>Eventos</a>
+          <a href="#gallery" class="navbar-link" data-cursor-hover>Galeria</a>
+          <a href="#testimonials" class="navbar-link" data-cursor-hover>Depoimentos</a>
+          <a href="#contact" class="btn btn-sm btn-primary navbar-cta" data-cursor-hover>Agende uma Visita</a>
+        </div>
+
+        <button class="navbar-toggle" id="navToggle" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile overlay -->
+  <div class="mobile-overlay" id="mobileOverlay">
+    <a href="#about">O Espaço</a>
+    <a href="#services">Eventos</a>
+    <a href="#gallery">Galeria</a>
+    <a href="#testimonials">Depoimentos</a>
+    <a href="#contact" class="btn btn-md btn-primary" style="margin-top:16px;">Agende uma Visita</a>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════
+       HERO — Video Background
+       ═══════════════════════════════════════════ -->
+  <section class="section section-dark hero" id="hero">
+    <!-- Video Background -->
+    <div class="hero-video-bg">
+      <video autoplay muted loop playsinline id="heroVideo">
+        <source src="https://i.imgur.com/snYBVYk.mp4" type="video/mp4">
+      </video>
+      <div class="hero-video-overlay"></div>
+    </div>
+
+    <!-- Gradient meshes -->
+    <div class="gradient-mesh gradient-mesh-gold hero-mesh-1"></div>
+    <div class="gradient-mesh gradient-mesh-warm hero-mesh-2"></div>
+
+    <div class="container">
+      <div class="hero-grid">
+        <!-- Text side -->
+        <div class="hero-text">
+          <div class="label hero-label">Centro de Eventos — Tubarão/SC</div>
+
+          <h1 class="display-hero hero-title" id="heroTitle">
+            <span class="line"><span class="char">O</span><span class="char">n</span><span class="char">d</span><span class="char">e</span></span>
+            <span class="line"><span class="char">S</span><span class="char">o</span><span class="char">n</span><span class="char">h</span><span class="char">o</span><span class="char">s</span></span>
+            <span class="line"><span class="char italic">A</span><span class="char italic">c</span><span class="char italic">o</span><span class="char italic">n</span><span class="char italic">t</span><span class="char italic">e</span><span class="char italic">c</span><span class="char italic">e</span><span class="char italic">m</span></span>
+          </h1>
+
+          <p class="body-lg hero-subtitle">
+            Capela, natureza exuberante e um toque de sofisticação. O cenário perfeito para os momentos mais importantes da sua vida.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#contact" class="btn btn-lg btn-primary" data-cursor-hover>
+              Agende Sua Visita
+              <svg class="btn-arrow" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd"/></svg>
+            </a>
+            <a href="#gallery" class="btn btn-lg btn-outline" data-cursor-hover>Ver Galeria</a>
+          </div>
+        </div>
+
+        <!-- Visual side -->
+        <div class="hero-visual">
+          <div class="hero-img-wrapper" id="heroImage">
+            <img src="https://i.imgur.com/Jeew1RA.jpeg" alt="Le Blanc Eventos — Espaço com natureza e sofisticação em Tubarão/SC" loading="eager">
+            <div class="hero-img-overlay"></div>
+            <div class="hero-img-border"></div>
+          </div>
+
+          <!-- Glass floating card -->
+          <div class="hero-float-card" id="heroFloat1">
+            <div class="hero-float-icon">✦</div>
+            <div class="hero-float-info">
+              <span class="hero-float-number">20K+</span>
+              <span class="hero-float-label">Seguidores no Instagram</span>
+            </div>
+          </div>
+
+          <!-- Second glass card -->
+          <div class="hero-float-card-2" id="heroFloat2">
+            <div class="hero-float-stars">★★★★★</div>
+            <div class="hero-float-review">"Espaço absolutamente encantador"</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="hero-scroll-indicator" id="heroScroll">
+      <div class="hero-scroll-line"></div>
+      <span class="hero-scroll-text">Scroll</span>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════
+       MARQUEE
+       ═══════════════════════════════════════════ -->
+  <div class="marquee-section">
+    <div class="marquee-track">
+      <div class="marquee-item">Casamentos <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Formaturas <span class="marquee-dot"></span></div>
+      <div class="marquee-item">15 Anos <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Corporativos <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Confraternizações <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Capela <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Aniversários <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Recepções <span class="marquee-dot"></span></div>
+      <!-- Duplicate for seamless loop -->
+      <div class="marquee-item">Casamentos <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Formaturas <span class="marquee-dot"></span></div>
+      <div class="marquee-item">15 Anos <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Corporativos <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Confraternizações <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Capela <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Aniversários <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Recepções <span class="marquee-dot"></span></div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════
+       ABOUT
+       ═══════════════════════════════════════════ -->
+  <section class="section section-cream" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <!-- Visual -->
+        <div class="about-visual reveal-left">
+          <div class="about-img-frame"></div>
+          <div class="about-img-main">
+            <video autoplay muted loop playsinline>
+              <source src="https://i.imgur.com/M4fUEXK.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+
+        <!-- Content -->
+        <div class="about-content">
+          <div class="label about-label reveal">Nosso Espaço</div>
+
+          <h2 class="display-lg about-title reveal">
+            Capela, Natureza e<br>
+            <em class="italic text-gold">Pura Sofisticação</em>
+          </h2>
+
+          <div class="ornament about-ornament reveal">
+            <span class="ornament-line"></span>
+            <span class="ornament-diamond"></span>
+            <span class="ornament-line"></span>
+          </div>
+
+          <p class="body-lg about-desc reveal">
+            O Le Blanc Eventos é um centro de eventos completo em Tubarão/SC, cercado por natureza exuberante e com infraestrutura de alto padrão para tornar cada celebração inesquecível.
+          </p>
+          <p class="body-md about-desc reveal" style="color: var(--dark-40);">
+            Com uma capela encantadora integrada ao espaço e jardins deslumbrantes, oferecemos o cenário ideal para casamentos, formaturas, eventos corporativos e celebrações sociais de todos os portes.
+          </p>
+
+          <div class="about-features">
+            <div class="about-feat reveal" data-cursor-hover>
+              <div class="about-feat-icon">⛪</div>
+              <span class="about-feat-text">Capela Integrada</span>
+            </div>
+            <div class="about-feat reveal" data-cursor-hover>
+              <div class="about-feat-icon">🌿</div>
+              <span class="about-feat-text">Natureza Exuberante</span>
+            </div>
+            <div class="about-feat reveal" data-cursor-hover>
+              <div class="about-feat-icon">✨</div>
+              <span class="about-feat-text">Sofisticação Total</span>
+            </div>
+            <div class="about-feat reveal" data-cursor-hover>
+              <div class="about-feat-icon">🏛️</div>
+              <span class="about-feat-text">Infraestrutura Completa</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════
+       VIDEO SHOWCASE — Conheça o Espaço
+       ═══════════════════════════════════════════ -->
+  <section class="section section-dark-2 video-showcase" id="showcase">
+    <div class="container">
+      <div class="services-header">
+        <div class="label services-label reveal">Conheça o Le Blanc</div>
+        <h2 class="display-lg reveal">
+          Uma Experiência<br>
+          <em class="italic" style="color: var(--gold-light);">Visual Inesquecível</em>
+        </h2>
+        <p class="body-lg services-desc reveal">
+          Veja como nosso espaço se transforma em cenários mágicos para cada celebração.
+        </p>
+      </div>
+
+      <div class="video-grid">
+        <div class="video-card reveal-scale" data-cursor-hover>
+          <video autoplay muted loop playsinline>
+            <source src="https://i.imgur.com/4ArZTOA.mp4" type="video/mp4">
+          </video>
+          <div class="video-card-overlay">
+            <span class="video-card-label">
+              <svg class="play-icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              O Espaço
+            </span>
+          </div>
+        </div>
+        <div class="video-card reveal-scale" data-cursor-hover>
+          <video autoplay muted loop playsinline>
+            <source src="https://i.imgur.com/snYBVYk.mp4" type="video/mp4">
+          </video>
+          <div class="video-card-overlay">
+            <span class="video-card-label">
+              <svg class="play-icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              Eventos
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════
+       SERVICES
+       ═══════════════════════════════════════════ -->
+  <section class="section section-cream-2" id="services">
+    <div class="container">
+      <div class="services-header" style="color: var(--dark);">
+        <div class="label services-label reveal" style="color: var(--gold-dark);">Nossos Eventos</div>
+        <h2 class="display-lg reveal" style="color: var(--dark);">
+          O Cenário Perfeito para<br>
+          <em class="italic text-gold">Cada Celebração</em>
+        </h2>
+        <p class="body-lg services-desc reveal" style="color: var(--dark-40);">
+          Do íntimo ao grandioso, nosso espaço se adapta para criar experiências sob medida.
+        </p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card service-card-light reveal" data-cursor-hover>
+          <div class="service-icon">💒</div>
+          <h3 class="service-title">Casamentos</h3>
+          <p class="service-desc">Cerimônia na nossa capela e recepção em meio à natureza. Cada detalhe pensado para o casamento dos seus sonhos, com infraestrutura completa e sofisticação.</p>
+          <a href="#contact" class="service-link">
+            Saiba mais
+            <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd"/></svg>
+          </a>
+        </div>
+
+        <div class="service-card service-card-light reveal" data-cursor-hover>
+          <div class="service-icon">🎓</div>
+          <h3 class="service-title">Formaturas</h3>
+          <p class="service-desc">Bailes e cerimônias de formatura com a grandiosidade que esse momento merece. Espaço amplo, iluminação profissional e estrutura para grandes eventos.</p>
+          <a href="#contact" class="service-link">
+            Saiba mais
+            <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd"/></svg>
+          </a>
+        </div>
+
+        <div class="service-card service-card-light reveal" data-cursor-hover>
+          <div class="service-icon">🏢</div>
+          <h3 class="service-title">Corporativos</h3>
+          <p class="service-desc">Confraternizações, convenções, lançamentos e eventos empresariais com toda a infraestrutura e o cenário único do Le Blanc para impressionar.</p>
+          <a href="#contact" class="service-link">
+            Saiba mais
+            <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd"/></svg>
+          </a>
+        </div>
+
+        <div class="service-card service-card-light reveal" data-cursor-hover>
+          <div class="service-icon">🎀</div>
+          <h3 class="service-title">15 Anos & Debutantes</h3>
+          <p class="service-desc">Uma festa de 15 anos inesquecível no cenário mais encantador de Tubarão. Jardins, iluminação e toda a magia que essa data especial merece.</p>
+          <a href="#contact" class="service-link">
+            Saiba mais
+            <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════
+       GALLERY — Fotos Reais
+       ═══════════════════════════════════════════ -->
+  <section class="section section-dark" id="gallery">
+    <div class="container container-wide">
+      <div class="gallery-header">
+        <div class="label gallery-label reveal">Nossa Galeria</div>
+        <h2 class="display-lg reveal">
+          Momentos que Ficam<br>
+          <em class="italic" style="color: var(--gold-light);">Para Sempre</em>
+        </h2>
+        <p class="body-lg gallery-desc reveal" style="color: var(--white-50);">
+          Cada evento no Le Blanc se torna uma história única e inesquecível.
+        </p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item reveal-scale" data-cursor-hover>
+          <img src="https://i.imgur.com/Jeew1RA.jpeg" alt="Le Blanc Eventos — Vista do espaço" loading="lazy">
+          <div class="gallery-overlay">
+            <span class="gallery-cat">O Espaço</span>
+            <span class="gallery-name">Le Blanc Eventos</span>
+          </div>
+        </div>
+        <div class="gallery-item reveal-scale" data-cursor-hover>
+          <img src="https://i.imgur.com/RwspQvH.jpeg" alt="Le Blanc Eventos — Natureza" loading="lazy">
+          <div class="gallery-overlay">
+            <span class="gallery-cat">Natureza</span>
+            <span class="gallery-name">Cenário Exuberante</span>
+          </div>
+        </div>
+        <div class="gallery-item reveal-scale" data-cursor-hover>
+          <img src="https://i.imgur.com/UCMVQzs.jpeg" alt="Le Blanc Eventos — Decoração" loading="lazy">
+          <div class="gallery-overlay">
+            <span class="gallery-cat">Decoração</span>
+            <span class="gallery-name">Detalhes que Encantam</span>
+          </div>
+        </div>
+        <div class="gallery-item reveal-scale" data-cursor-hover>
+          <img src="https://i.imgur.com/oMfkYiO.jpeg" alt="Le Blanc Eventos — Celebração" loading="lazy">
+          <div class="gallery-overlay">
+            <span class="gallery-cat">Celebração</span>
+            <span class="gallery-name">Momentos Especiais</span>
+          </div>
+        </div>
+        <div class="gallery-item reveal-scale" data-cursor-hover>
+          <img src="https://i.imgur.com/cEJD93O.jpeg" alt="Le Blanc Eventos — Ambiente" loading="lazy">
+          <div class="gallery-overlay">
+            <span class="gallery-cat">Ambiente</span>
+            <span class="gallery-name">Sofisticação & Charme</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════
+       TESTIMONIALS
+       ═══════════════════════════════════════════ -->
+  <section class="section section-cream-2" id="testimonials">
+    <div class="container">
+      <div class="testimonials-header" style="color: var(--dark);">
+        <div class="label testimonials-label reveal" style="color: var(--gold-dark);">Depoimentos</div>
+        <h2 class="display-lg reveal" style="color: var(--dark);">
+          O que Nossos Clientes<br>
+          <em class="italic text-gold">Dizem Sobre o Le Blanc</em>
+        </h2>
+        <p class="body-lg testimonials-desc reveal" style="color: var(--dark-40);">
+          A satisfação de quem viveu momentos especiais em nosso espaço.
+        </p>
+      </div>
+
+      <div class="testimonials-carousel">
+        <div class="testimonials-track" id="testimonialsTrack">
+          <div class="testimonial-card testimonial-card-light reveal">
+            <div class="testimonial-stars">
+              <svg class="testimonial-star" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="testimonial-star" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="testimonial-star" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="testimonial-star" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="testimonial-star" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            </div>
+            <p class="testimonial-text">"O casamento dos nossos sonhos aconteceu no Le Blanc. A capela é encantadora, os jardins são de tirar o fôlego e a equipe cuidou de cada detalhe com muito carinho."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">AM</div>
+              <div>
+                <div class="testimonial-name">Ana & Marcos</div>
+                <div class="testimonial-role">Casamento — Le Blanc Capela</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card testimonial-card-light reveal">
+            <div class="testimonial-stars">
+              <svg class="testimonial-star" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="testimonial-star" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="testimonial-star" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="testimonial-star" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="testimonial-star" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            </div>
+            <p class="testimonial-text">"Realizamos nossa confraternização de fim de ano no Le Blanc e foi simplesmente espetacular. O espaço em meio à natureza trouxe uma energia incrível para o evento."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">RM</div>
+              <div>
+                <div class="testimonial-name">Roberto Martins</div>
+                <div class="testimonial-role">Diretor — Evento Corporativo</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card testimonial-card-light reveal">
+            <div class="testimonial-stars">
+              <svg class="testimonial-star" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="testimonial-star" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="testimonial-star" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="testimonial-star" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="testimonial-star" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            </div>
+            <p class="testimonial-text">"A festa de 15 anos da minha filha no Le Blanc foi mágica! O espaço com a natureza ao redor e a iluminação criaram um cenário de conto de fadas. Todos os convidados ficaram encantados."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">PS</div>
+              <div>
+                <div class="testimonial-name">Patrícia Santos</div>
+                <div class="testimonial-role">Mãe — Festa de 15 Anos</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card testimonial-card-light reveal">
+            <div class="testimonial-stars">
+              <svg class="testimonial-star" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="testimonial-star" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="testimonial-star" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="testimonial-star" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="testimonial-star" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            </div>
+            <p class="testimonial-text">"Já é o terceiro evento que realizamos no Le Blanc e sempre superamos as expectativas. A equipe é extremamente profissional e o espaço é simplesmente perfeito."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">LC</div>
+              <div>
+                <div class="testimonial-name">Lucas Cardoso</div>
+                <div class="testimonial-role">Organizador — Formatura</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════
+       STATS
+       ═══════════════════════════════════════════ -->
+  <section class="stats-section" id="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-cell reveal">
+          <div class="stat-number" data-count="1000" data-suffix="+">0</div>
+          <div class="stat-label">Eventos Realizados</div>
+        </div>
+        <div class="stat-cell reveal">
+          <div class="stat-number" data-count="20" data-suffix="K">0</div>
+          <div class="stat-label">Seguidores no Instagram</div>
+        </div>
+        <div class="stat-cell reveal">
+          <div class="stat-number" data-count="100" data-suffix="%">0</div>
+          <div class="stat-label">Dedicação e Carinho</div>
+        </div>
+        <div class="stat-cell reveal">
+          <div class="stat-number" data-count="1" data-suffix="">0</div>
+          <div class="stat-label">Espaço Único em Tubarão</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════
+       CTA
+       ═══════════════════════════════════════════ -->
+  <section class="section section-cream cta-section" id="contact">
+    <div class="gradient-mesh gradient-mesh-gold cta-mesh"></div>
+    <div class="container container-narrow">
+      <div class="label cta-label reveal">Vamos Conversar</div>
+
+      <div class="ornament cta-ornament reveal">
+        <span class="ornament-line"></span>
+        <span class="ornament-diamond"></span>
+        <span class="ornament-line"></span>
+      </div>
+
+      <h2 class="display-lg cta-title reveal" style="text-align:center;">
+        Pronto para Conhecer<br>
+        <em class="italic text-gold">o Le Blanc?</em>
+      </h2>
+
+      <p class="body-lg cta-desc reveal" style="text-align:center;">
+        Agende uma visita ao nosso espaço e descubra o cenário perfeito para o seu próximo evento. Atendimento personalizado e orçamento sob medida.
+      </p>
+
+      <div class="cta-btns reveal">
+        <a href="https://wa.me/5548999509926" class="btn btn-lg btn-primary" data-cursor-hover target="_blank" rel="noopener">
+          Falar no WhatsApp
+          <svg class="btn-arrow" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd"/></svg>
+        </a>
+        <a href="https://www.instagram.com/leblanceventoss/" class="btn btn-lg btn-outline-dark" data-cursor-hover target="_blank" rel="noopener">Nosso Instagram</a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+       ═══════════════════════════════════════════ -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#" class="navbar-logo" data-cursor-hover>
+            <div class="navbar-logo-mark">LB</div>
+            <span>Le Blanc Eventos</span>
+          </a>
+          <p class="footer-brand-desc">
+            Um espaço com capela, natureza exuberante e um toque de sofisticação. Centro de Eventos Social e Corporativo em Tubarão/SC.
+          </p>
+          <div class="footer-social">
+            <a href="https://www.instagram.com/leblanceventoss/" aria-label="Instagram" data-cursor-hover target="_blank" rel="noopener">📷</a>
+            <a href="https://wa.me/5548999509926" aria-label="WhatsApp" data-cursor-hover target="_blank" rel="noopener">💬</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Eventos</h4>
+          <ul>
+            <li><a href="#services" data-cursor-hover>Casamentos</a></li>
+            <li><a href="#services" data-cursor-hover>Formaturas</a></li>
+            <li><a href="#services" data-cursor-hover>Corporativos</a></li>
+            <li><a href="#services" data-cursor-hover>15 Anos</a></li>
+            <li><a href="#services" data-cursor-hover>Confraternizações</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>O Espaço</h4>
+          <ul>
+            <li><a href="#about" data-cursor-hover>Nosso Espaço</a></li>
+            <li><a href="#gallery" data-cursor-hover>Galeria</a></li>
+            <li><a href="#testimonials" data-cursor-hover>Depoimentos</a></li>
+            <li><a href="#contact" data-cursor-hover>Contato</a></li>
+            <li><a href="https://www.instagram.com/leblanceventoss/" data-cursor-hover target="_blank" rel="noopener">Instagram</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contato</h4>
+          <ul>
+            <li><a href="https://wa.me/5548999509926" data-cursor-hover target="_blank" rel="noopener">(48) 99950-9926</a></li>
+            <li><a href="https://www.instagram.com/leblanceventoss/" data-cursor-hover target="_blank" rel="noopener">@leblanceventoss</a></li>
+            <li><a href="https://maps.google.com/?q=Rodovia+SC+370+Km+174+4697+Tubarao+SC" data-cursor-hover target="_blank" rel="noopener">Rod. SC 370 Km 174, 4697</a></li>
+            <li><a href="#" data-cursor-hover>Tubarão — SC, 88708-800</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-divider"></div>
+
+      <div class="footer-bottom">
+        <span>© 2025 Le Blanc Eventos. Todos os direitos reservados.</span>
+        <div class="footer-legal">
+          <a href="#" data-cursor-hover>Privacidade</a>
+          <a href="#" data-cursor-hover>Termos</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <script src="script.js"></script>
+</body>
+</html>
