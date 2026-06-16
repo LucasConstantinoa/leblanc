@@ -1316,6 +1316,48 @@ h1, h2, h3, h4, h5, h6 {
   gap: 14px;
 }
 
+/* Light Theme Card for Services in Cream Section */
+.service-card-light {
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(107, 143, 94, 0.12);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+}
+
+.service-card-light .service-icon {
+  background: rgba(107, 143, 94, 0.08);
+  border-color: rgba(107, 143, 94, 0.15);
+}
+
+.service-card-light .service-title {
+  color: var(--dark);
+}
+
+.service-card-light .service-desc {
+  color: var(--dark-60);
+}
+
+.service-card-light .service-link {
+  color: var(--gold-dark);
+}
+
+.service-card-light:hover {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(107, 143, 94, 0.25);
+  box-shadow: 
+    0 20px 50px rgba(0, 0, 0, 0.05),
+    0 0 30px rgba(107, 143, 94, 0.06);
+}
+
+.service-card-light:hover .service-icon {
+  background: var(--gold-gradient);
+  color: var(--bg-dark);
+  border-color: transparent;
+}
+
+.service-card-light:hover .service-link {
+  color: var(--gold);
+}
+
 
 /* ═══════════════════════════════════════════════════════
    GALLERY
